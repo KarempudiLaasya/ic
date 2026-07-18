@@ -1,1 +1,25 @@
-[]
+{
+  "service": "payment-service",
+  "deployments": [
+    {
+      "deployment_id": "deploy-8841",
+      "timestamp": "2026-07-16T14:32:00Z",
+      "commit_sha": "b7d1a04",
+      "included_commits": ["a3f9c2e", "b7d1a04"],
+      "environment": "production",
+      "status": "success",
+      "canary_percentage": 100,
+      "canary_analysis_skipped_reason": "canary window reduced from 30min to 5min to speed up release cadence"
+    },
+    {
+      "deployment_id": "deploy-8836",
+      "timestamp": "2026-07-15T09:50:00Z",
+      "commit_sha": "c92e6f1",
+      "included_commits": ["c92e6f1"],
+      "environment": "production",
+      "status": "success",
+      "canary_percentage": 100
+    }
+  ],
+  "note_for_agent": "deploy-8841 at 14:32 UTC is the last deploy before the incident (first alert at 14:41 UTC). It shipped the pool_size change and skipped a full canary window."
+}

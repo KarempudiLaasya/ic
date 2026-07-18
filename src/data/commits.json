@@ -1,1 +1,45 @@
-[]
+{
+  "repository": "acme-corp/payment-service",
+  "commits": [
+    {
+      "sha": "a3f9c2e",
+      "author": "priya.nair",
+      "timestamp": "2026-07-16T14:18:00Z",
+      "message": "refactor: consolidate DB config into shared config module",
+      "files_changed": ["src/config/database.yml", "src/config/loader.py"],
+      "diff_summary": "Moved connection pool settings from per-service config to shared config module. pool_size changed from 50 to 10 (leftover default from staging template).",
+      "pr_number": 4821,
+      "pr_reviewers": ["devon.kim"],
+      "pr_review_time_minutes": 6,
+      "ci_status": "passed",
+      "tests_added": false
+    },
+    {
+      "sha": "b7d1a04",
+      "author": "priya.nair",
+      "timestamp": "2026-07-16T14:20:00Z",
+      "message": "chore: bump logging verbosity for payment-service",
+      "files_changed": ["src/config/logging.yml"],
+      "diff_summary": "Increased log level from WARN to INFO for request tracing.",
+      "pr_number": 4822,
+      "pr_reviewers": ["devon.kim"],
+      "pr_review_time_minutes": 3,
+      "ci_status": "passed",
+      "tests_added": false
+    },
+    {
+      "sha": "c92e6f1",
+      "author": "marcus.lee",
+      "timestamp": "2026-07-15T09:44:00Z",
+      "message": "feat: add retry logic for downstream fraud-check service",
+      "files_changed": ["src/services/fraud_client.py"],
+      "diff_summary": "Added exponential backoff retry (3 attempts) when calling fraud-check-service.",
+      "pr_number": 4810,
+      "pr_reviewers": ["priya.nair", "devon.kim"],
+      "pr_review_time_minutes": 45,
+      "ci_status": "passed",
+      "tests_added": true
+    }
+  ],
+  "note_for_agent": "Commit a3f9c2e reduced DB pool_size from 50 to 10 with no test coverage and a fast (6 min) review. Most likely root-cause candidate."
+}

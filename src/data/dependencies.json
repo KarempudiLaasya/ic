@@ -1,0 +1,20 @@
+[
+  {
+    "service": "payment-service",
+    "dependsOn": ["database-service"],
+    "avgRequestsPerMin": 1200,
+    "criticality": "high"
+  },
+  {
+    "service": "checkout-service",
+    "dependsOn": ["payment-service"],
+    "avgRequestsPerMin": 900,
+    "criticality": "high"
+  },
+  {
+    "service": "notification-service",
+    "dependsOn": ["payment-service"],
+    "avgRequestsPerMin": 500,
+    "criticality": "medium"
+  }
+]

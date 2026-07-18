@@ -1,1 +1,14 @@
-[]
+{
+  "channel": "#incident-response",
+  "messages": [
+    {"timestamp": "2026-07-16T14:41:12Z", "user": "monitoring-bot", "text": "ALERT: payment-service error rate above 10% threshold (currently 23%). p99 latency 8.2s (baseline 240ms)."},
+    {"timestamp": "2026-07-16T14:42:05Z", "user": "sara.ochoa", "text": "seeing this too, checkout is throwing 503s for a chunk of users. anyone deploy recently?"},
+    {"timestamp": "2026-07-16T14:43:30Z", "user": "priya.nair", "text": "yeah I merged the config refactor PR about 10 min ago (#4821), auto-deployed at 14:32. looking now"},
+    {"timestamp": "2026-07-16T14:45:50Z", "user": "devon.kim", "text": "logs are full of 'QueuePool limit of size 10 overflow 0 reached, connection timed out' -- that's new"},
+    {"timestamp": "2026-07-16T14:46:40Z", "user": "priya.nair", "text": "oh no. the config consolidation pulled in the staging default of pool_size 10 instead of prod's 50. my bad, reviewing that PR now"},
+    {"timestamp": "2026-07-16T14:49:15Z", "user": "devon.kim", "text": "recommend we roll back deploy-8841 immediately rather than hotfix forward"},
+    {"timestamp": "2026-07-16T14:50:01Z", "user": "priya.nair", "text": "rolling back now"},
+    {"timestamp": "2026-07-16T14:53:40Z", "user": "monitoring-bot", "text": "payment-service error rate back to 0.4%, p99 latency 260ms. Rollback confirmed healthy."}
+  ],
+  "note_for_agent": "Human responders reached root cause in ~12 minutes. Benchmark: the agent should reach an equivalent conclusion in seconds using the same evidence trail."
+}

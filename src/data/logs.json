@@ -1,1 +1,17 @@
-[]
+{
+  "service": "payment-service",
+  "log_source": "prod-us-east-1",
+  "entries": [
+    {"timestamp": "2026-07-16T14:32:10Z", "level": "INFO", "message": "Deployment deploy-8841 rolled out, pool_size=10 loaded from config"},
+    {"timestamp": "2026-07-16T14:40:58Z", "level": "WARN", "message": "DB connection pool utilization at 100% (10/10 in use)"},
+    {"timestamp": "2026-07-16T14:41:02Z", "level": "ERROR", "message": "QueuePool limit of size 10 overflow 0 reached, connection timed out, timeout 30"},
+    {"timestamp": "2026-07-16T14:41:05Z", "level": "ERROR", "message": "PaymentConfirmationHandler: failed to acquire DB connection after 30000ms, returning 503"},
+    {"timestamp": "2026-07-16T14:46:15Z", "level": "ERROR", "message": "QueuePool limit of size 10 overflow 0 reached, connection timed out, timeout 30"},
+    {"timestamp": "2026-07-16T14:50:03Z", "level": "INFO", "message": "Rollback initiated: reverting to deploy-8836"},
+    {"timestamp": "2026-07-16T14:53:35Z", "level": "INFO", "message": "DB connection pool utilization at 22% (11/50 in use), error rate normalizing"}
+  ],
+  "error_signature_count": {
+    "QueuePool limit of size 10 overflow 0 reached, connection timed out, timeout 30": 187
+  },
+  "note_for_agent": "Error volume spikes 9 minutes after deploy-8841 once traffic ramps pool usage to 100%. This is the smoking gun log line."
+}

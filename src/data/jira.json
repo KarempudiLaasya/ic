@@ -1,0 +1,28 @@
+{
+  "project": "PAY",
+  "tickets": [
+    {
+      "key": "PAY-2291",
+      "title": "Payment confirmations timing out for ~15% of checkout attempts",
+      "reporter": "support-bot",
+      "created": "2026-07-16T14:44:00Z",
+      "priority": "P1",
+      "status": "In Progress",
+      "description": "Multiple support tickets since ~14:40 UTC reporting payment confirmation hanging then failing with 503. Started shortly after a deploy.",
+      "labels": ["incident", "payment-service", "production"],
+      "linked_deploy": "deploy-8841"
+    },
+    {
+      "key": "PAY-2287",
+      "title": "Intermittent DB connection timeouts under load (staging)",
+      "reporter": "priya.nair",
+      "created": "2026-07-10T16:20:00Z",
+      "priority": "P3",
+      "status": "Backlog",
+      "description": "Noticed occasional 'connection pool exhausted' warnings in staging during load testing with pool_size=10. Deprioritized since staging traffic is much lower than prod.",
+      "labels": ["technical-debt", "database"],
+      "linked_deploy": null
+    }
+  ],
+  "note_for_agent": "PAY-2287, filed 6 days earlier, already surfaced the exact failure mode but was deprioritized. Strong corroborating signal."
+}

@@ -1,0 +1,27 @@
+{
+  "incidents": [
+    {
+      "incident_id": "INC-0231",
+      "service": "checkout-service",
+      "date": "2026-04-03",
+      "title": "Checkout timeouts due to DB connection pool exhaustion after config migration",
+      "root_cause": "A config migration accidentally reset pool_size to a low default (8) instead of the tuned production value (60).",
+      "symptoms": ["QueuePool limit reached errors", "p99 latency spike >5s", "error rate >20%"],
+      "resolution": "Rolled back deploy, restored correct pool_size, added config validation check to CI",
+      "resolution_time_minutes": 22,
+      "tags": ["database", "connection-pool", "config-error", "deploy-related"]
+    },
+    {
+      "incident_id": "INC-0198",
+      "service": "payment-service",
+      "date": "2026-02-11",
+      "title": "Fraud-check service outage caused payment-service cascading failures",
+      "root_cause": "Downstream fraud-check-service outage; payment-service had no timeout/circuit breaker, requests piled up and exhausted worker threads.",
+      "symptoms": ["502 errors", "worker thread exhaustion", "no direct DB errors"],
+      "resolution": "Added circuit breaker; fraud-check-service team fixed their outage separately",
+      "resolution_time_minutes": 41,
+      "tags": ["downstream-dependency", "circuit-breaker", "cascading-failure"]
+    }
+  ],
+  "note_for_agent": "INC-0231 is a near-exact match to the current incident: same failure signature (QueuePool exhaustion), same trigger category (config migration mis-setting pool_size)."
+}
